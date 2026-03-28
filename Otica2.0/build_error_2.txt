@@ -1,0 +1,29 @@
+
+> otica-app@0.0.0 build
+> vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 27 modules transformed.
+[31mx[39m Build failed in 1.08s
+[31merror during build:
+[31m[vite:esbuild] Transform failed with 1 error:
+D:/Antigravity/Otica2.0/src/pages/Reports.jsx:301:0: ERROR: Expected ">" but found end of file[31m
+file: [36mD:/Antigravity/Otica2.0/src/pages/Reports.jsx:301:0[31m
+[33m
+[33mExpected ">" but found end of file[33m
+299|                                      <XAxis
+300|                                          dataKey="name"
+301|  
+   |  ^
+[31m
+    at failureErrorWithLog (D:\Antigravity\Otica2.0\node_modules\esbuild\lib\main.js:1472:15)
+    at D:\Antigravity\Otica2.0\node_modules\esbuild\lib\main.js:755:50
+    at responseCallbacks.<computed> (D:\Antigravity\Otica2.0\node_modules\esbuild\lib\main.js:622:9)
+    at handleIncomingPacket (D:\Antigravity\Otica2.0\node_modules\esbuild\lib\main.js:677:12)
+    at Socket.readFromStdout (D:\Antigravity\Otica2.0\node_modules\esbuild\lib\main.js:600:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)[39m

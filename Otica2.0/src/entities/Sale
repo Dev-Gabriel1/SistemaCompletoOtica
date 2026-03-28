@@ -1,0 +1,74 @@
+{
+    "name": "Sale",
+    "type": "object",
+    "properties": {
+        "client_id": {
+            "type": "string",
+            "description": "ID do cliente"
+        },
+        "client_name": {
+            "type": "string",
+            "description": "Nome do cliente"
+        },
+        "items": {
+            "type": "array",
+            "description": "Itens da venda",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "product_id": {
+                        "type": "string"
+                    },
+                    "product_name": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": "number"
+                    },
+                    "unit_price": {
+                        "type": "number"
+                    },
+                    "total": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "subtotal": {
+            "type": "number",
+            "description": "Subtotal"
+        },
+        "discount": {
+            "type": "number",
+            "description": "Desconto aplicado"
+        },
+        "total": {
+            "type": "number",
+            "description": "Total da venda"
+        },
+        "payment_method": {
+            "type": "string",
+            "enum": [
+                "cash",
+                "credit_card",
+                "debit_card",
+                "pix",
+                "transfer"
+            ],
+            "description": "Forma de pagamento"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "pending",
+                "completed",
+                "cancelled"
+            ],
+            "default": "completed",
+            "description": "Status da venda"
+        }
+    },
+    "required": [
+        "total"
+    ]
+}

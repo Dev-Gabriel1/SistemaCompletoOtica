@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  password_hash String
+  role          String    // owner/admin
+  created_at    DateTime  @default(now())
+
+  @@map("admins")
+}
+
+model Category {
+  id         String    @id @default(uuid())
+  name       String
+  slug       String    @unique
+  created_at DateTime  @default(now())
+  products   Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id                     String         @id @default(uuid())
+  title                  String
+  slug                   String         @unique
+  description            String
+  gender                 String         // masc/fem/unissex
+  type                   String         // grau/solar
+  material               String         // acetato/metal/outros
+  frame_shape            String         // quadrado/redondo/gatinho/aviador/outros
+  color_primary          String
+  price_cents            Int
+  compare_at_price_cents Int?
+  is_active              Boolean        @default(true)
+  is_featured            Boolean        @default(false)
+  stock_qty              Int            @default(0)
+  sku                    String?        @unique
+  lens_width_mm          Int?
+  bridge_mm              Int?
+  temple_mm              Int?
+  category_id            String?
+  created_at             DateTime       @default(now())
+  updated_at             DateTime       @updatedAt
+
+  category               Category?      @relation(fields: [category_id], references: [id])
+  media                  ProductMedia[]
+  order_items            OrderItem[]
+
+  @@map("products")
+}
+
+model ProductMedia {
+  id         String   @id @default(uuid())
+  product_id String
+  type       String   // image/video
+  url        String
+  position   Int      @default(0)
+  alt_text   String?
+  created_at DateTime @default(now())
+
+  product    Product  @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@map("product_media")
+}
+
+model Order {
+  id                    String      @id @default(uuid())
+  status                String      // new/paid/shipped/delivered/canceled
+  customer_name         String
+  customer_whatsapp     String
+  customer_email        String?
+  shipping_address_json String
+  subtotal_cents        Int
+  shipping_cents        Int
+  total_cents           Int
+  payment_method        String      // pix/card/manual
+  payment_status        String      // pending/approved/refused
+  created_at            DateTime    @default(now())
+  updated_at            DateTime    @updatedAt
+  
+  items                 OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id                        String  @id @default(uuid())
+  order_id                  String
+  product_id                String
+  product_title_snapshot    String
+  unit_price_cents_snapshot Int
+  qty                       Int
+
+  order                     Order   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  product                   Product @relation(fields: [product_id], references: [id])
+
+  @@map("order_items")
+}

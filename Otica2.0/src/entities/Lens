@@ -1,0 +1,67 @@
+{
+    "name": "Lens",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Nome da lente"
+        },
+        "type": {
+            "type": "string",
+            "enum": [
+                "simples",
+                "multifocal",
+                "progressiva",
+                "orto_k"
+            ],
+            "description": "Tipo de lente"
+        },
+        "material": {
+            "type": "string",
+            "description": "Material (policarbonato, trivex, etc)"
+        },
+        "sku": {
+            "type": "string",
+            "description": "SKU"
+        },
+        "available_treatments": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Tratamentos dispon\u00edveis"
+        },
+        "base_price": {
+            "type": "number",
+            "description": "Pre\u00e7o base da lente"
+        },
+        "cost": {
+            "type": "number",
+            "description": "Custo"
+        },
+        "stock": {
+            "type": "number",
+            "description": "Estoque"
+        },
+        "min_stock": {
+            "type": "number",
+            "description": "Estoque m\u00ednimo"
+        },
+        "supplier": {
+            "type": "string",
+            "description": "Fornecedor"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "active",
+                "inactive"
+            ],
+            "default": "active"
+        }
+    },
+    "required": [
+        "name",
+        "type"
+    ]
+}

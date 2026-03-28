@@ -1,0 +1,82 @@
+{
+    "name": "Prescription",
+    "type": "object",
+    "properties": {
+        "client_id": {
+            "type": "string",
+            "description": "ID do cliente"
+        },
+        "client_name": {
+            "type": "string",
+            "description": "Nome do cliente"
+        },
+        "prescription_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Data da receita"
+        },
+        "od_sphere": {
+            "type": "number",
+            "description": "Esf\u00e9rico OD"
+        },
+        "od_cylinder": {
+            "type": "number",
+            "description": "Cil\u00edndrico OD"
+        },
+        "od_axis": {
+            "type": "number",
+            "description": "Eixo OD (0-180)"
+        },
+        "oe_sphere": {
+            "type": "number",
+            "description": "Esf\u00e9rico OE"
+        },
+        "oe_cylinder": {
+            "type": "number",
+            "description": "Cil\u00edndrico OE"
+        },
+        "oe_axis": {
+            "type": "number",
+            "description": "Eixo OE (0-180)"
+        },
+        "addition": {
+            "type": "number",
+            "description": "Adi\u00e7\u00e3o (para multifocal/progressiva)"
+        },
+        "pd_total": {
+            "type": "number",
+            "description": "Dist\u00e2ncia pupilar total"
+        },
+        "pd_left": {
+            "type": "number",
+            "description": "Dist\u00e2ncia pupilar olho esquerdo"
+        },
+        "pd_right": {
+            "type": "number",
+            "description": "Dist\u00e2ncia pupilar olho direito"
+        },
+        "observations": {
+            "type": "string",
+            "description": "Observa\u00e7\u00f5es do oftalmologista"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "ativa",
+                "expirada"
+            ],
+            "default": "ativa",
+            "description": "Status da receita"
+        }
+    },
+    "required": [
+        "client_id",
+        "client_name",
+        "prescription_date",
+        "od_sphere",
+        "od_cylinder",
+        "oe_sphere",
+        "oe_cylinder",
+        "addition"
+    ]
+}

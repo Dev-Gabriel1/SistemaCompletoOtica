@@ -1,0 +1,106 @@
+{
+  "name": "Client",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome completo do cliente"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email do cliente"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Telefone do cliente"
+    },
+    "whatsapp": {
+      "type": "string",
+      "description": "WhatsApp do cliente"
+    },
+    "cpf": {
+      "type": "string",
+      "description": "CPF do cliente"
+    },
+    "address": {
+      "type": "string",
+      "description": "Endere\u00e7o completo"
+    },
+    "city": {
+      "type": "string",
+      "description": "Cidade"
+    },
+    "state": {
+      "type": "string",
+      "description": "Estado"
+    },
+    "last_purchase_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da \u00faltima compra"
+    },
+    "last_purchase_value": {
+      "type": "number",
+      "description": "Valor da \u00faltima compra"
+    },
+    "total_spent": {
+      "type": "number",
+      "description": "Total gasto"
+    },
+    "prescription_od": {
+      "type": "string",
+      "description": "Prescri\u00e7\u00e3o OD (esfera/cilindro/eixo/adi\u00e7\u00e3o)"
+    },
+    "prescription_oe": {
+      "type": "string",
+      "description": "Prescri\u00e7\u00e3o OE (esfera/cilindro/eixo/adi\u00e7\u00e3o)"
+    },
+    "prescription_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da receita"
+    },
+    "return_reminder": {
+      "type": "string",
+      "enum": [
+        "nunca",
+        "3_meses",
+        "6_meses",
+        "1_ano"
+      ],
+      "default": "6_meses",
+      "description": "Aviso de retorno"
+    },
+    "next_return_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Pr\u00f3xima data de retorno sugerida"
+    },
+    "conveniado": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u00c9 cliente conveniado?"
+    },
+    "convention_name": {
+      "type": "string",
+      "description": "Nome da conven\u00e7\u00e3o"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo"
+      ],
+      "default": "ativo",
+      "description": "Status do cliente"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es"
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ]
+}

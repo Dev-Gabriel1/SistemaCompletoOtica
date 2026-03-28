@@ -1,0 +1,95 @@
+{
+    "name": "Production",
+    "type": "object",
+    "properties": {
+        "sale_id": {
+            "type": "string",
+            "description": "ID da venda relacionada"
+        },
+        "client_name": {
+            "type": "string",
+            "description": "Nome do cliente"
+        },
+        "client_phone": {
+            "type": "string",
+            "description": "Telefone do cliente"
+        },
+        "frame": {
+            "type": "string",
+            "description": "Arma\u00e7\u00e3o selecionada"
+        },
+        "lens": {
+            "type": "string",
+            "description": "Lente selecionada"
+        },
+        "treatments": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Tratamentos da lente"
+        },
+        "prescription": {
+            "type": "object",
+            "description": "Dados da prescri\u00e7\u00e3o",
+            "properties": {
+                "od_sphere": {
+                    "type": "number"
+                },
+                "od_cylinder": {
+                    "type": "number"
+                },
+                "od_axis": {
+                    "type": "number"
+                },
+                "od_addition": {
+                    "type": "number"
+                },
+                "oe_sphere": {
+                    "type": "number"
+                },
+                "oe_cylinder": {
+                    "type": "number"
+                },
+                "oe_axis": {
+                    "type": "number"
+                },
+                "oe_addition": {
+                    "type": "number"
+                }
+            }
+        },
+        "sent_to_lab_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Data de envio ao laborat\u00f3rio"
+        },
+        "expected_delivery_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Previs\u00e3o de entrega"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "em_producao",
+                "atrasado",
+                "pronto",
+                "entregue"
+            ],
+            "default": "em_producao",
+            "description": "Status do pedido"
+        },
+        "lab_observations": {
+            "type": "string",
+            "description": "Observa\u00e7\u00f5es do laborat\u00f3rio"
+        },
+        "total_value": {
+            "type": "number",
+            "description": "Valor total do pedido"
+        }
+    },
+    "required": [
+        "client_name"
+    ]
+}

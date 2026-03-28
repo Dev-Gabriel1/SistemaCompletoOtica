@@ -1,0 +1,74 @@
+{
+    "name": "Receivable",
+    "type": "object",
+    "properties": {
+        "sale_id": {
+            "type": "string",
+            "description": "ID da venda"
+        },
+        "client_name": {
+            "type": "string",
+            "description": "Nome do cliente"
+        },
+        "client_phone": {
+            "type": "string",
+            "description": "Telefone do cliente"
+        },
+        "total_amount": {
+            "type": "number",
+            "description": "Valor total"
+        },
+        "paid_amount": {
+            "type": "number",
+            "default": 0,
+            "description": "Valor pago"
+        },
+        "remaining_amount": {
+            "type": "number",
+            "description": "Valor restante"
+        },
+        "installments": {
+            "type": "number",
+            "default": 1,
+            "description": "N\u00famero de parcelas"
+        },
+        "installment_amount": {
+            "type": "number",
+            "description": "Valor da parcela"
+        },
+        "due_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Data de vencimento"
+        },
+        "payment_method": {
+            "type": "string",
+            "enum": [
+                "dinheiro",
+                "pix",
+                "cartao",
+                "conveniado"
+            ],
+            "description": "Forma de pagamento"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "em_dia",
+                "atrasado",
+                "pago"
+            ],
+            "default": "em_dia",
+            "description": "Status do pagamento"
+        },
+        "next_due_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Pr\u00f3xima data de vencimento"
+        }
+    },
+    "required": [
+        "client_name",
+        "total_amount"
+    ]
+}

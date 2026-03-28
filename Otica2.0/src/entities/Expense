@@ -1,0 +1,65 @@
+{
+    "name": "Expense",
+    "type": "object",
+    "properties": {
+        "description": {
+            "type": "string",
+            "description": "Descri\u00e7\u00e3o da despesa"
+        },
+        "category": {
+            "type": "string",
+            "enum": [
+                "laboratorio",
+                "fornecedor",
+                "aluguel",
+                "utilidades",
+                "funcionario",
+                "marketing",
+                "outro"
+            ],
+            "description": "Categoria"
+        },
+        "amount": {
+            "type": "number",
+            "description": "Valor"
+        },
+        "expense_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Data da despesa"
+        },
+        "payment_method": {
+            "type": "string",
+            "enum": [
+                "dinheiro",
+                "pix",
+                "cartao",
+                "transferencia"
+            ],
+            "description": "Forma de pagamento"
+        },
+        "supplier": {
+            "type": "string",
+            "description": "Fornecedor/Credor"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "pago",
+                "pendente"
+            ],
+            "default": "pago",
+            "description": "Status do pagamento"
+        },
+        "notes": {
+            "type": "string",
+            "description": "Observa\u00e7\u00f5es"
+        }
+    },
+    "required": [
+        "description",
+        "category",
+        "amount",
+        "expense_date"
+    ]
+}
