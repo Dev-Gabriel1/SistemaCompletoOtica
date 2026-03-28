@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { Button } from "@/presentation/components/ui/Button";
 import { Input } from "@/presentation/components/ui/Input";
 import { Label } from "@/presentation/components/ui/Label";
@@ -10,7 +10,7 @@ import { Mail, MessageCircle, Lock, User, Loader2, ArrowLeft, ShieldCheck } from
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export default function LoginPage() {
+function LoginContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const redirectTo = searchParams.get("redirect") || "/catalogo";
@@ -226,5 +226,17 @@ export default function LoginPage() {
                 </div>
             </div>
         </div>
+    );
+}
+
+export default function LoginPage() {
+    return (
+        <Suspense fallback={
+            <div className="min-h-screen flex items-center justify-center bg-slate-50/50">
+                <Loader2 className="w-10 h-10 animate-spin text-gold-premium" />
+            </div>
+        }>
+            <LoginContent />
+        </Suspense>
     );
 }
